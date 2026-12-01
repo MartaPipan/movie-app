@@ -89,6 +89,33 @@ export const HomePage = () => {
     userLogout();
     navigate("/login", { replace: true });
   };
+    const renderMoviesContent = () => {
+    if (isLoading) {
+      return (
+        <div className="movies-grid">
+          {Array.from({ length: 12 }).map((_, index) => (
+            <MovieSkeleton key={index} />
+          ))}
+        </div>
+      );
+    }
+
+    if (movies.length === 0) {
+      return (
+        <p className="empty-message">
+          No movies found matching your filters.
+        </p>
+      );
+    }
+
+    return (
+      <div className="movies-grid">
+        {movies.map((movie) => (
+          <MovieCard key={movie.id} movie={movie} />
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div className="page">
@@ -106,17 +133,7 @@ export const HomePage = () => {
         onReset={handleResetFilters}
       />
 
-      {!isLoading && movies.length === 0 ? (
-        <p className="empty-message">
-          No movies found matching your filters.
-        </p>
-      ) : (
-        <div className="movies-grid">
-          {isLoading
-            ? Array.from({ length: 12 }).map((_, index) => <MovieSkeleton key={index} />)
-            : movies.map((movie) => <MovieCard key={movie.id} movie={movie} />)}
-        </div>
-      )}
+      {renderMoviesContent()}
 
       {!isLoading && (
         <Pagination
