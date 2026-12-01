@@ -1,36 +1,4 @@
-/*export const userLogin = async (email, password) => {
-
-  if (!email || email.length === 0 || !email.length) {
-    throw new Error('Email is empty')
-  }
-  if (!password || !password.length) {
-    throw new Error('Password is empty')
-  }
-  const data = {
-    username: email,
-    password: password,
-  }
-  const response = await fetch('https://dummyjson.com/user/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  })
-
-  // 100 - 500: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
-  // 200 -- запит виконався успішно, але ми не створювали жодних записів
-  // 201 -- запит виконався успішно, але ми створили запис
-  // 204 -- запит виконався успішно, але немає що повернути
-  // if (response.status === 200 || response.status === 201 || ... )
-
-  const result = await response.json()
-
-  if (response.ok) {
-    return result
-  }
-  throw Error(result.message)
-}   */
-
-
+const TMDB_JWT_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0YWM2NmE0M2MwYjhiZTdmOTU0ZDJlNWVhNGRhNTJjOCIsIm5iZiI6MTc5NjE1OTc4Mi40MTQsInN1YiI6IjZiMGYzOTI2YWU3NzI3ZTVmMjA5ZjQyMyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.CoU0j93sMM2_x6Y9d0juja50C6eDq6q51CbOsCfCjdE";
 
 export const userRegister = async (email, password) => {
   const existingUsers = JSON.parse(localStorage.getItem("users")) || [];
@@ -49,10 +17,7 @@ export const userRegister = async (email, password) => {
   existingUsers.push(newUser);
   localStorage.setItem("users", JSON.stringify(existingUsers));
 
-  const currentUser = {id: newUser.id, email: newUser.email};
-  sessionStorage.setItem("currentUser", JSON.stringify(currentUser));
-
-  return currentUser;
+  return { id: newUser.id, email: newUser.email };
 };
 
 export const userLogin = async (email, password, rememberMe = false) => {
@@ -73,12 +38,7 @@ export const userLogin = async (email, password, rememberMe = false) => {
     throw new Error("Invalid email or password");
   }
 
-  const currentUser = {
-    id: foundUser.id,
-    name: foundUser.name,
-    email: foundUser.email,
-  };
-
+  const currentUser = { id: foundUser.id, email: foundUser.email };
 
   localStorage.removeItem("currentUser");
   sessionStorage.removeItem("currentUser");
@@ -89,5 +49,15 @@ export const userLogin = async (email, password, rememberMe = false) => {
     sessionStorage.setItem("currentUser", JSON.stringify(currentUser));
   }
 
+  // Зберігаємо JWT-токен у localStorage
+  localStorage.setItem("jwtToken", TMDB_JWT_TOKEN);
+
   return currentUser;
 };
+
+export const userLogout = () => {
+  localStorage.removeItem("jwtToken");
+  localStorage.removeItem("currentUser");
+  sessionStorage.removeItem("currentUser");
+};
+
