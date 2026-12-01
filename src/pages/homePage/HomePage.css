@@ -34,3 +34,11 @@
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 24px;
 }
+
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 40px;
+  font-size: 16px;
+}
+
