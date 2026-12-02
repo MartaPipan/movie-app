@@ -9,10 +9,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Navigate to="/home" replace />} />
         <Route path="/login" element={<AuthPage />} />
         <Route
-          path="/dashboard"
+          path="/home"
           element={
             <ProtectedRoute>
               <HomePage />
