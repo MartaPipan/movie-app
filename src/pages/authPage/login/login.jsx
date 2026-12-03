@@ -54,8 +54,8 @@ export const Login = (props) => {
           : "Login success! Saved in Session Storage"
       );
 
-      // 2. Правильно: переходимо на /dashboard тільки після успішного входу
-      navigate("/dashboard");
+      // 2. Правильно: переходимо на /home тільки після успішного входу
+      navigate("/home");
     } catch (err) {
       toast.error(err.message);
     }
